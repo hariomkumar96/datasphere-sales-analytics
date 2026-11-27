@@ -1,0 +1,65 @@
+{% extends "app_base.html" %}
+{% block title %}Sales Report · Datasphere{% endblock %}
+{% block head %}
+<script src="{{ url_for('static', filename='js/chart.umd.min.js') }}"></script>
+{% endblock %}
+{% block page %}
+<header class="page-head">
+  <div>
+    <h2>Sales Report</h2>
+    <p class="muted">Cleaned sales data visualised as bar, pie, line and scatter charts.</p>
+  </div>
+  <button class="btn btn-ghost" id="report-download" type="button">Download CSV</button>
+</header>
+
+<section class="glass filters">
+  <label>City
+    <select id="r-city"><option value="">All cities</option></select>
+  </label>
+  <label>Category
+    <select id="r-category"><option value="">All categories</option></select>
+  </label>
+  <label>From <input type="date" id="r-start"></label>
+  <label>To <input type="date" id="r-end"></label>
+  <button class="btn btn-ghost" id="r-reset" type="button">Reset</button>
+</section>
+
+<section class="kpi-grid" id="report-kpis">
+  <div class="glass kpi kpi-blue"><span class="kpi-label">Rows analysed</span><strong id="rk-rows">–</strong></div>
+  <div class="glass kpi kpi-green"><span class="kpi-label">Revenue (INR)</span><strong id="rk-rev">–</strong></div>
+  <div class="glass kpi kpi-violet"><span class="kpi-label">Profit (INR)</span><strong id="rk-prof">–</strong></div>
+  <div class="glass kpi kpi-orange"><span class="kpi-label">Avg profit margin</span><strong id="rk-margin">–</strong></div>
+</section>
+
+<section class="chart-grid">
+  <div class="glass card">
+    <h3>Bar chart · Revenue &amp; profit by category</h3>
+    <canvas id="barChart"></canvas>
+  </div>
+  <div class="glass card">
+    <h3>Pie chart · Revenue share by category</h3>
+    <canvas id="pieChart"></canvas>
+  </div>
+  <div class="glass card span-2">
+    <h3>Line chart · Monthly revenue &amp; profit</h3>
+    <canvas id="lineChart"></canvas>
+  </div>
+  <div class="glass card span-2">
+    <h3>Scatter plot · Discount % vs profit margin %</h3>
+    <canvas id="scatterChart"></canvas>
+  </div>
+</section>
+
+<section class="glass card">
+  <h3>Data preprocessing report</h3>
+  <p class="muted small">How the raw data was cleaned before charting.</p>
+  <div class="table-wrap">
+    <table>
+      <tbody id="clean-body"><tr><td class="muted">Loading…</td></tr></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/report.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "app_base.html" %}
+{% block title %}Dashboard · Datasphere{% endblock %}
+{% block head %}
+<script src="{{ url_for('static', filename='js/chart.umd.min.js') }}"></script>
+{% endblock %}
+{% block page %}
+<header class="page-head">
+  <div>
+    <h2>Sales Dashboard</h2>
+    <p class="muted">Revenue, profit and discount insights across Indian retail cities.</p>
+  </div>
+</header>
+
+<section class="glass filters">
+  <label>City
+    <select id="f-city"><option value="">All cities</option></select>
+  </label>
+  <label>Category
+    <select id="f-category"><option value="">All categories</option></select>
+  </label>
+  <label>From <input type="date" id="f-start"></label>
+  <label>To <input type="date" id="f-end"></label>
+  <button class="btn btn-ghost" id="f-reset" type="button">Reset</button>
+</section>
+
+<section class="kpi-grid">
+  <div class="glass kpi kpi-blue"><span class="kpi-label">Total Revenue (INR)</span><strong id="kpi-revenue">–</strong></div>
+  <div class="glass kpi kpi-green"><span class="kpi-label">Total Profit (INR)</span><strong id="kpi-profit">–</strong></div>
+  <div class="glass kpi kpi-violet"><span class="kpi-label">Total Orders</span><strong id="kpi-orders">–</strong></div>
+  <div class="glass kpi kpi-orange"><span class="kpi-label">Average Discount</span><strong id="kpi-discount">–</strong></div>
+</section>
+
+<section class="chart-grid">
+  <div class="glass card span-2">
+    <h3>Monthly Revenue &amp; Profit Trend</h3>
+    <canvas id="trendChart"></canvas>
+  </div>
+  <div class="glass card">
+    <h3>Category Sales &amp; Profit</h3>
+    <canvas id="categoryChart"></canvas>
+  </div>
+  <div class="glass card">
+    <h3>Top 10 Cities by Revenue</h3>
+    <canvas id="cityChart"></canvas>
+  </div>
+  <div class="glass card span-2">
+    <h3>Discount vs Profit Margin <span class="muted small">(Chart.js scatter)</span></h3>
+    <canvas id="scatterChart"></canvas>
+  </div>
+</section>
+
+<section class="glass card">
+  <div class="card-head">
+    <h3>Statistical Analysis <span class="muted small">(Seaborn / Matplotlib)</span></h3>
+    <button class="btn btn-ghost" id="load-stats" type="button">Generate charts</button>
+  </div>
+  <div class="stat-grid" id="stat-grid">
+    <p class="muted">Click "Generate charts" to render the server-side plots for the current filters.</p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

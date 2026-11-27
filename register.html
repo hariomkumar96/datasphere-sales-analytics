@@ -1,0 +1,31 @@
+{% extends "auth_base.html" %}
+{% block title %}Register · Datasphere{% endblock %}
+{% block auth_content %}
+<h2>Create your account</h2>
+<p class="muted">Get started with sales analytics and predictions.</p>
+
+<form method="post" class="form" novalidate>
+  <label>Full name
+    <input type="text" name="full_name" value="{{ form.get('full_name', '') }}" placeholder="Your name" required>
+  </label>
+  <label>Email
+    <input type="email" name="email" value="{{ form.get('email', '') }}" placeholder="you@example.com" required autocomplete="email">
+  </label>
+  <label>Password <span class="hint">min. 8 characters</span>
+    <div class="pw-wrap">
+      <input type="password" name="password" id="pw1" required autocomplete="new-password">
+      <button type="button" class="pw-toggle" data-toggle="#pw1" aria-label="Show password">Show</button>
+    </div>
+  </label>
+  <label>Confirm password
+    <div class="pw-wrap">
+      <input type="password" name="confirm_password" id="pw2" required autocomplete="new-password">
+      <button type="button" class="pw-toggle" data-toggle="#pw2" aria-label="Show password">Show</button>
+    </div>
+  </label>
+  <div class="strength"><span id="strength-bar"></span></div>
+  <button class="btn btn-primary btn-block" type="submit">Create account</button>
+</form>
+
+<p class="switch">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+{% endblock %}

@@ -1,0 +1,104 @@
+{% extends "app_base.html" %}
+{% block title %}Predictions · Datasphere{% endblock %}
+{% block head %}
+<script src="{{ url_for('static', filename='js/chart.umd.min.js') }}"></script>
+{% endblock %}
+{% block page %}
+<header class="page-head">
+  <div>
+    <h2>Sales Prediction</h2>
+    <p class="muted">Random Forest model trained on your sales data. Predict one order, or upload a CSV for many.</p>
+  </div>
+  <div class="model-badge glass" id="model-badge">Loading model…</div>
+</header>
+
+<section class="tabs">
+  <button class="tab active" data-tab="single" type="button">Single prediction</button>
+  <button class="tab" data-tab="upload" type="button">Upload sales CSV</button>
+</section>
+
+<!-- Single prediction -->
+<section class="glass card" id="tab-single">
+  <form id="predict-form" class="grid-form" novalidate>
+    <label>City
+      <select name="city" required>
+        <option>Mumbai</option><option>Pune</option><option>Delhi</option><option>Bengaluru</option>
+        <option>Chennai</option><option>Kolkata</option><option>Hyderabad</option><option>Ahmedabad</option>
+        <option>Jaipur</option><option>Lucknow</option>
+      </select>
+    </label>
+    <label>Category
+      <select name="category" id="cat-select" required>
+        <option>Electronics</option><option>Fashion</option><option>Home</option>
+        <option>Grocery</option><option>Sports</option>
+      </select>
+    </label>
+    <label>Product
+      <select name="product" id="prod-select" required></select>
+    </label>
+    <label>Quantity <input type="number" name="quantity" min="1" value="5" required></label>
+    <label>Unit price (INR) <input type="number" name="unit_price" min="1" step="0.01" value="25000" required></label>
+    <label>Discount (%) <input type="number" name="discount" min="0" max="100" step="0.5" value="10" required></label>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">Predict</button>
+    </div>
+  </form>
+
+  <div id="single-result" class="result-grid hidden">
+    <div class="glass kpi kpi-blue"><span class="kpi-label">Predicted Revenue</span><strong id="out-rev">–</strong></div>
+    <div class="glass kpi kpi-green"><span class="kpi-label">Expected Profit</span><strong id="out-prof">–</strong></div>
+  </div>
+</section>
+
+<!-- Upload -->
+<section class="glass card hidden" id="tab-upload">
+  <div class="upload-box" id="dropzone">
+    <div class="upload-icon">⬆</div>
+    <p><strong>Drag &amp; drop your CSV here</strong> or click to choose a file</p>
+    <p class="muted small">Required columns: City, Category, Product, Quantity_Sold, Unit_Price_INR, Discount_Percent.
+      Optional: Revenue_INR and Profit_INR (used to show accuracy). Max 5 MB.</p>
+    <input type="file" id="csv-file" accept=".csv" hidden>
+    <div class="upload-actions">
+      <button class="btn btn-ghost" type="button" id="pick-file">Choose file</button>
+      <a class="btn btn-ghost" href="{{ url_for('sample_template') }}">Download sample CSV</a>
+    </div>
+    <p id="file-name" class="small"></p>
+  </div>
+  <div class="form-actions">
+    <button class="btn btn-primary" id="upload-btn" type="button" disabled>Predict uploaded file</button>
+  </div>
+
+  <div id="upload-result" class="hidden">
+    <div class="result-grid">
+      <div class="glass kpi kpi-violet"><span class="kpi-label">Rows predicted</span><strong id="up-rows">–</strong></div>
+      <div class="glass kpi kpi-blue"><span class="kpi-label">Total predicted revenue</span><strong id="up-rev">–</strong></div>
+      <div class="glass kpi kpi-green"><span class="kpi-label">Total predicted profit</span><strong id="up-prof">–</strong></div>
+      <div class="glass kpi kpi-orange hidden" id="up-acc-card"><span class="kpi-label">Accuracy (R²) vs actuals</span><strong id="up-acc">–</strong></div>
+    </div>
+    <div class="table-wrap">
+      <table id="up-table">
+        <thead><tr><th>City</th><th>Category</th><th>Product</th><th>Qty</th><th>Unit price</th><th>Disc %</th><th>Pred. revenue</th><th>Pred. profit</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="muted small">Showing the first 200 rows. All rows were saved to your prediction history.</p>
+  </div>
+</section>
+
+<!-- History -->
+<section class="glass card">
+  <div class="card-head">
+    <h3>Prediction history</h3>
+    <button class="btn btn-ghost" id="refresh-history" type="button">Refresh</button>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Date</th><th>City</th><th>Category</th><th>Product</th><th>Qty</th><th>Unit price</th><th>Disc %</th><th>Pred. revenue</th><th>Pred. profit</th></tr></thead>
+      <tbody id="history-body"><tr><td colspan="9" class="muted">No predictions yet.</td></tr></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/predict.js') }}"></script>
+{% endblock %}
